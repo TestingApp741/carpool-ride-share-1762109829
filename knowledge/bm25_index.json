@@ -1,0 +1,18 @@
+{
+  "documents": [
+    {
+      "doc_id": "doc::322079e086b1fd22a0ee760e4c1ccbe80d167963",
+      "path": "data/github:240035765/48cad551/app.py",
+      "language": "py",
+      "text": "import os\nimport logging\nfrom flask import Flask, jsonify\nfrom flask_cors import CORS\n\ndef create_app() -> Flask:\n    app = Flask(__name__)\n    CORS(app)\n\n    logging.basicConfig(\n        level=logging.INFO,\n        format='[%(asctime)s] %(levelname)s in %(module)s: %(message)s'\n    )\n    logger = logging.getLogger(__name__)\n    logger.info(\"Starting Carpool backend quick test app\")\n\n    @app.route(\"/\", methods=[\"GET\"])\n    def index():\n        return jsonify({\n            \"project\": \"Carpool Mobile Application Backend\",\n            \"description\": (\n                \"This backend API supports secure user registration, \"\n                \"ride management, real-time tracking, messaging, payments, \"\n                \"and admin functions for a cross-platform carpool app.\"\n            ),\n            \"status\": \"Quick test mode\"\n        })\n\n    return app\n\nif __name__ == \"__main__\":\n    host = os.getenv(\"CARPOOL_APP_HOST\", \"0.0.0.0\")\n    port = int(os.getenv(\"CARPOOL_APP_PORT\", \"8000\"))\n    app = create_app()\n    app.run(host=host, port=port)",
+      "updated_at": "2025-11-02T18:56:42.394928+00:00"
+    },
+    {
+      "doc_id": "doc::7b66c128852ca9fa8261a2a78c8cafa800ab2888",
+      "path": "data/github:240035765/48cad551/test_index.html",
+      "language": "html",
+      "text": "<title>Quick Test</title>\n<style>\n  body { font-family: Arial, sans-serif; margin: 2rem; background: #f9f9f9; color: #222; }\n  h1 { font-size: 1.5rem; margin-bottom: 1rem; }\n  button { padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; border: 1px solid #007bff; background: #007bff; color: white; border-radius: 4px; }\n  button:disabled { background: #aaa; border-color: #aaa; cursor: not-allowed; }\n  pre { margin-top: 1rem; padding: 1rem; background: #eee; border-radius: 4px; max-height: 300px; overflow: auto; }\n</style>\n<h1>Quick Test</h1>\n<button id=\"testBtn\">Test Backend API</button>\n<pre id=\"result\">Click the button to test backend availability.</pre>\n<script>\n  const btn = document.getElementById('testBtn');\n  const result = document.getElementById('result');\n  btn.addEventListener('click', () => {\n    btn.disabled = true;\n    result.textContent = 'Loading...';\n    fetch('/')\n      .then(res => {\n        if (!res.ok) throw new Error(`HTTP ${res.status}`);\n        return res.json();\n      })\n      .then(data => {\n        result.textContent = JSON.stringify(data, null, 2);\n      })\n      .catch(err => {\n        result.textContent = 'Error: ' + err.message;\n      })\n      .finally(() => {\n        btn.disabled = false;\n      });\n  });\n</script>",
+      "updated_at": "2025-11-02T18:56:57.695174+00:00"
+    }
+  ]
+}

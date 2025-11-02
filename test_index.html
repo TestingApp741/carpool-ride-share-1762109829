@@ -1,0 +1,33 @@
+<title>Quick Test</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 2rem; background: #f9f9f9; color: #222; }
+  h1 { font-size: 1.5rem; margin-bottom: 1rem; }
+  button { padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; border: 1px solid #007bff; background: #007bff; color: white; border-radius: 4px; }
+  button:disabled { background: #aaa; border-color: #aaa; cursor: not-allowed; }
+  pre { margin-top: 1rem; padding: 1rem; background: #eee; border-radius: 4px; max-height: 300px; overflow: auto; }
+</style>
+<h1>Quick Test</h1>
+<button id="testBtn">Test Backend API</button>
+<pre id="result">Click the button to test backend availability.</pre>
+<script>
+  const btn = document.getElementById('testBtn');
+  const result = document.getElementById('result');
+  btn.addEventListener('click', () => {
+    btn.disabled = true;
+    result.textContent = 'Loading...';
+    fetch('/')
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        result.textContent = JSON.stringify(data, null, 2);
+      })
+      .catch(err => {
+        result.textContent = 'Error: ' + err.message;
+      })
+      .finally(() => {
+        btn.disabled = false;
+      });
+  });
+</script>
